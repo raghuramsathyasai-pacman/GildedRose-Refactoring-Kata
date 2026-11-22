@@ -1,0 +1,31 @@
+{
+    "name": "Backstage passes",
+    "initialSellIn": 28,
+    "initialQuality": 60,
+    "maxQuality": 80,
+    "minQuality": 0,
+    "qualityConfig": {
+        "propertyConditions": [
+            {
+                "min": 20,
+                "sellInBehaviourQtyChange": 1
+            },
+            {
+                "min": 11,
+                "sellInBehaviourQtyChange": 2
+            },
+            {
+                "min": 6,
+                "sellInBehaviourQtyChange": 3
+            },
+            {
+                "min": 1,
+                "sellInBehaviourQtyChange": 4
+            },
+            {
+                "min": null,
+                "sellInBehaviourQtyChange": 0
+            }
+        ]
+    }
+}

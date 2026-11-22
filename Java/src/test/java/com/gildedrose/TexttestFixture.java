@@ -1,6 +1,12 @@
 package com.gildedrose;
 
+import com.gildedrose.services.ItemService;
+import com.gildedrose.services.impl.SulfurasServiceImpl;
+
+
 public class TexttestFixture {
+    private static final int MAX_QUALITY = 50;
+    private static final int MAX_QUALITY_SULFURAS = 80;
     public static void main(String[] args) {
         System.out.println("OMGHAI!");
 
@@ -31,6 +37,28 @@ public class TexttestFixture {
             }
             System.out.println();
             app.updateQuality();
+        }
+    }
+
+    public static class ItemServiceTestsUtils {
+
+        public static void runServiceTillHitMaxQuality(ItemService itemService) {
+            Integer maxQuality = itemService instanceof SulfurasServiceImpl ? 80 : 50;
+            do{
+                itemService.updateQuality();
+            } while(itemService.getCurrentQuality() < maxQuality);
+        }
+
+        public static void runServiceTillHitMinQuality(ItemService itemService) {
+            do{
+                itemService.updateQuality();
+            } while(itemService.getCurrentQuality() > 0);
+        }
+
+        public static void runServiceForParticularNumberOfDays(ItemService itemService, int days) {
+            for (int i = 0; i < days; i++) {
+                itemService.updateQuality();
+            }
         }
     }
 
