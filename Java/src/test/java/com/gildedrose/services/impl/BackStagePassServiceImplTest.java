@@ -74,5 +74,38 @@ class BackStagePassServiceImplTest {
         assertEquals(0, itemService.getCurrentQuality());
     }
 
+    @Test
+    @DisplayName("Verify if backstage pass is set to 49 and sellIn date is at 11, it should increase to 50 and stop there")
+    void givenIHaveABackStagePassWithSellInDateAt11_whenIUpdateQuality_qualityIncreasesTo50AndStopsThere() {
+        item = ItemToServiceFactory.registerItem(ITEM_NAME, 11, 49);
+        itemService = ItemToServiceFactory.getItemService(item);
+        runServiceForParticularNumberOfDays(itemService,1);
+        assertEquals(10, itemService.getCurrentSellIn());
+        assertEquals(50, itemService.getCurrentQuality());
+        runServiceForParticularNumberOfDays(itemService,8);
+        assertEquals(2, itemService.getCurrentSellIn());
+        assertEquals(50, itemService.getCurrentQuality());
+    }
 
+    @Test
+    @DisplayName("Verify that error is thrown if backstage pass with more than expected max quality is added")
+    void givenIHaveABackStagePassWithQualityAboveMax_whenIUpdateQuality_errorIsThrown() {
+        assertThrows(IllegalArgumentException.class, () -> ItemToServiceFactory.registerItem(ITEM_NAME, 10, 51));
+    }
+
+    @Test
+    @DisplayName("Verify that error is thrown if backstage pass with less than expected min quality is added")
+    void givenIHaveABackStagePassWithQualityBelowMin_whenIUpdateQuality_errorIsThrown() {
+        assertThrows(IllegalArgumentException.class, () -> ItemToServiceFactory.registerItem(ITEM_NAME, 10, -1));
+    }
+
+    @Test
+    @DisplayName("Verify that backstage pass value remains 0 once sellIn date is below zero and going above zero")
+    void givenIHaveABackStagePassWithSellInDateAt0_whenIUpdateQuality_qualityRemains0() {
+        item = ItemToServiceFactory.registerItem(ITEM_NAME, 1, 49);
+        itemService = ItemToServiceFactory.getItemService(item);
+        runServiceForParticularNumberOfDays(itemService,8);
+        assertEquals(-7, itemService.getCurrentSellIn());
+        assertEquals(0, itemService.getCurrentQuality());
+    }
 }

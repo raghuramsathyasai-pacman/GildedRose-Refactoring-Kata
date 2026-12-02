@@ -1,7 +1,11 @@
 package com.gildedrose;
 
 
+import com.gildedrose.factory.ItemToServiceFactory;
+import com.gildedrose.services.ItemService;
+
 import java.util.Arrays;
+import java.util.function.Function;
 
 class GildedRose {
     Item[] items;
@@ -11,7 +15,7 @@ class GildedRose {
     }
 
     public void updateQuality() {
-
+        ItemToServiceFactory.getItemToServiceMapper(items).forEach((item, itemService) -> itemService.updateQuality());
     }
 
 //    public void updateQuality() {

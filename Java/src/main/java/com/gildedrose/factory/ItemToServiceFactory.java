@@ -4,6 +4,7 @@ import com.gildedrose.Item;
 import com.gildedrose.services.ItemService;
 import com.gildedrose.services.impl.*;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -20,6 +21,10 @@ public class ItemToServiceFactory {
 
     public static Item registerItem(String name, int sellIn, int quality) {
         Item item = new Item(name, sellIn, quality);
+        return registerItem(item);
+    }
+
+    public static Item registerItem(Item item) {
         ItemService itemService = getValidItemService(item);
         validateItem(item,itemService);
         itemToServiceMapper.put(item, itemService);
@@ -42,15 +47,24 @@ public class ItemToServiceFactory {
             .orElseGet(() -> new StandardServiceImpl(item));
     }
 
+    public static Map<Item, ItemService> getItemToServiceMapper(Item[] items) {
+        ConcurrentHashMap<Item, ItemService> itemToServiceMapper = new ConcurrentHashMap<>();
+        Arrays.stream(items).forEach(item -> {
+            itemToServiceMapper.put(item, getValidItemService(item));
+            registerItem(item);
+        });
+        return itemToServiceMapper;
+    }
+
     private static void validateItem(Item item, ItemService itemService) {
         if (item == null) {
             throw new IllegalArgumentException("Item cannot be null");
         }
+        if (itemService == null) {
+            throw new IllegalArgumentException("Item service cannot be null");
+        }
         if (item.quality > itemService.getMaxQuality()) {
             throw new IllegalArgumentException("Item initial quality cannot exceed " + itemService.getMaxQuality());
-        }
-        if (item.quality < 0) {
-            throw new IllegalArgumentException("Item initial quality cannot be less than 0");
         }
     }
 }
