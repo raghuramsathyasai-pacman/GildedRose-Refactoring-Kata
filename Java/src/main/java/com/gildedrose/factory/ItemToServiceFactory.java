@@ -66,5 +66,8 @@ public class ItemToServiceFactory {
         if (item.quality > itemService.getMaxQuality()) {
             throw new IllegalArgumentException("Item initial quality cannot exceed " + itemService.getMaxQuality());
         }
+        if (item.quality < 0) {
+            throw new IllegalArgumentException("Item initial quality cannot be less than 0");
+        }
     }
 }

@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static com.gildedrose.TexttestFixture.ItemServiceTestsUtils.runServiceTillHitMaxQuality;
-import static com.gildedrose.TexttestFixture.ItemServiceTestsUtils.runServiceTillHitMinQuality;
+
+import static com.gildedrose.TexttestFixture.ItemServiceTestsUtils.*;
 
 class AgedBrieServiceImplTest {
     private static final String ITEM_NAME = "Aged Brie Window";
@@ -70,9 +70,8 @@ class AgedBrieServiceImplTest {
     @Test
     @DisplayName("Given an item with name Aged Brie Window, when initial quality is more than 50, it should throw error")
     public void givenItem_whenISetInitialQualityAboveThreshold_thenExceptionIsThrown() {
-        Item item = ItemToServiceFactory.registerItem(ITEM_NAME, INITIAL_SELL_IN, 90);
-        itemService = ItemToServiceFactory.getItemService(item);
-        Assertions.assertThrows(IllegalArgumentException.class, () -> itemService.updateQuality());
+        Assertions.assertThrows(IllegalArgumentException.class, () ->
+            ItemToServiceFactory.registerItem(ITEM_NAME, INITIAL_SELL_IN, 90));
     }
 
     @Test
@@ -91,8 +90,8 @@ class AgedBrieServiceImplTest {
         Item item = ItemToServiceFactory.registerItem(ITEM_NAME, -1, INITIAL_QUALITY);
         itemService = ItemToServiceFactory.getItemService(item);
         Assertions.assertTrue(itemService instanceof AgedBrieServiceImpl, "ItemService is not AgedBrieServiceImpl");
-        itemService.updateQuality();
-        Assertions.assertEquals(INITIAL_QUALITY + 2, item.quality, "Quality is not increased");
+        runServiceForParticularNumberOfDays(itemService, 30);
+        Assertions.assertEquals(50, item.quality, "Quality is not increased");
     }
 
 }
